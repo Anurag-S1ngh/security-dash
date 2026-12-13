@@ -14,9 +14,9 @@
   <table class="reports-table">
     <tbody>
       {% for report in reports|sort(attribute='date') %}
-      <tr>
+      <tr id="{{ report.anchor }}">
         <!-- {{ report.security_team_name }} -->
-        <td class="reports-date">{{ report.date.strftime('%Y-%m-%d') }}</td>
+        <td class="reports-date"><a href="#{{ report.anchor }}" title="Link to this report: {{ report.anchor }}">{{ report.date.strftime('%Y-%m-%d') }}</a></td>
         <td class="reports-severity">
           {%- if report.severity -%}
             <span class="severity severity-{{ report.severity }}">{{ report.severity|capitalize }}</span>
